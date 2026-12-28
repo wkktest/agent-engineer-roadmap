@@ -1,0 +1,41 @@
+# Default: detect text files and normalize line endings
+* text=auto
+
+# Python
+*.py text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+
+# Configuration
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+
+# Windows PowerShell scripts
+*.ps1 text eol=crlf
+
+# Git and editor configuration
+*.gitattributes text eol=lf
+*.gitignore text eol=lf
+*.editorconfig text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.whl binary
+
+# Python version and dependency lock files
+.python-version text eol=lf
+*.lock text eol=lf
