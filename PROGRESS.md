@@ -142,3 +142,60 @@
 #### 下一步
 
 进入 S0 第三课：Python 异步编程。
+
+
+### S0 第三课：Python 异步编程与并发工程实践
+
+**状态：已验收**
+
+#### 学习内容
+
+- 同步与异步编程基础
+- Coroutine、async / await
+- asyncio.run()
+- asyncio.create_task()
+- asyncio.gather()
+- asyncio.Semaphore
+- asyncio.wait_for()
+- Task Cancellation
+- HTTPX AsyncClient
+- 异步 HTTP 请求异常处理
+- pytest-asyncio
+- httpx.MockTransport
+
+#### 实践内容
+
+- 实现异步任务创建与调度
+- 使用 gather 实现多个任务并发执行
+- 使用 Semaphore 限制并发数量
+- 实现异步任务取消和资源清理
+- 实现异步任务超时控制
+- 使用 HTTPX AsyncClient 执行异步请求
+- 实现 HTTP 超时、状态错误和请求异常处理
+- 使用 MockTransport 隔离 HTTP 单元测试
+- 使用 pytest-asyncio 验证异步逻辑
+
+#### 代码审查
+
+- 完成 async_basics.py 源码审查
+- 完成 async_http.py 源码审查
+- 完成异步基础测试审查
+- 完成 HTTP 异步测试审查
+- 补充 Cancellation 单元测试
+- 补充 RequestError 单元测试
+
+#### 最终质量验证
+
+- Ruff 静态检查：通过
+- Ruff 格式检查：通过
+- Mypy：14 source files 检查通过
+- Pytest：17 passed
+- 异步基础专项测试：7 passed
+- HTTP 异步专项测试：4 passed
+- 全项目自动化测试：17 passed
+
+**最终验收：通过**
+
+#### 下一步
+
+进入 S0 第四课，按照 V5.2 学习路线继续学习。
