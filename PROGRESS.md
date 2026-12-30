@@ -343,7 +343,7 @@
 
 #### 6. Git 交付状态
 
-- 当前分支：eature/phase-01-python-agent-basics
+- 当前分支：`feature/phase-01-python-agent-basics`
 - 已跟踪代码文件 Diff 第一轮审查：完成。
 - 新增测试文件：81 项全量测试通过，已纳入 Git 交付。
 - PROGRESS.md 课程记录：已追加，Diff 审查通过。
@@ -359,4 +359,3 @@
 #### 下一步
 
 S0 第四课 Git 交付已完成。后续按照 V5.2 原定学习顺序继续学习，不提前引入 V5.3 内容。
-Git 交付完成后，按照 V5.2 原定学习顺序进入下一阶段，不提前引入 V5.3 内容。
