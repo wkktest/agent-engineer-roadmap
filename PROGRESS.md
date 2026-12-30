@@ -199,3 +199,163 @@
 #### 下一步
 
 进入 S0 第四课，按照 V5.2 学习路线继续学习。
+### S0 第四课：Pydantic v2 数据建模、校验与序列化
+
+**状态：课程内容及综合质量验收已通过，Git 交付待完成**
+
+#### 1. 核心学习内容
+
+1. **Pydantic BaseModel 与 Field**
+   - 使用 BaseModel 定义请求模型和响应模型。
+   - 使用 Field 设置字段约束和 description。
+   - 理解 Pydantic 模型实例化及运行时校验机制。
+   - 理解模型字段定义与业务数据之间的关系。
+
+2. **Required / Optional / Default**
+   - 理解必填字段与非必填字段。
+   - 区分字段非必填与字段允许 None。
+   - 掌握默认值的设置与校验行为。
+   - 理解 `Optional`、`None` 和默认值之间的区别。
+
+3. **Nested Model / Enum / Decimal**
+   - 使用嵌套 BaseModel 定义复杂请求结构。
+   - 使用 `str + Enum` 定义有限状态集合。
+   - 使用 Decimal 表示货币金额，避免使用 float 进行金额精度处理。
+   - 掌握嵌套模型自动转换及错误路径定位。
+   - 使用 `ge` 等约束验证金额边界。
+
+4. **Pydantic Validator**
+   - 使用 `field_validator` 实现字段级自定义校验。
+   - 理解 before / after 校验模式。
+   - 使用 `model_validator(mode="after")` 实现跨字段业务校验。
+   - 理解类方法 Validator 与实例方法 Validator 的区别。
+   - 掌握 Self 返回类型及模型级校验逻辑。
+   - 理解 ValidationError 的 `loc`、`type`、`msg`、`input`。
+
+5. **模型数据转换**
+   - 掌握 `model_validate()`，将 Python 对象转换为 Pydantic 模型。
+   - 掌握 `model_validate_json()`，校验 JSON 字符串或 bytes。
+   - 理解嵌套字典转换、Enum 转换和 Decimal 转换。
+   - 理解模型输入校验与模型序列化的区别。
+
+6. **模型序列化与字段输出控制**
+   - 掌握 `model_dump()` 和 `model_dump_json()`。
+   - 理解 Python mode 和 JSON mode 的输出差异。
+   - 理解 Enum、Decimal 在不同序列化模式下的表现。
+   - 掌握 `include` 和 `exclude` 的嵌套字段控制。
+   - 掌握 `exclude_none`、`exclude_unset`、`exclude_defaults`。
+   - 理解字段值为 None、字段未显式传入、字段等于默认值之间的区别。
+
+7. **JSON Schema**
+   - 掌握 `model_json_schema()`。
+   - 理解 JSON Schema 的 properties、required、default、type。
+   - 掌握 minimum、maximum、minLength 等字段约束。
+   - 理解 Enum 的 enum 定义。
+   - 理解嵌套模型 `$defs` 和 `$ref` 引用关系。
+   - 理解 Decimal 字段在 JSON Schema 中的类型表达。
+   - 理解自定义 Validator 不一定能完整反映为 JSON Schema 约束。
+
+#### 2. 实践项目
+
+基于订单查询 Demo 完成 Pydantic v2 数据建模与校验。
+
+涉及模型和组件：
+
+- `OrderQueryRequest`
+- `OrderQueryResponse`
+- `OrderListQueryRequest`
+- `OrderFilter`
+- `OrderStatus`
+- `OrderRecord`
+- `OrderService`
+- `OrderNotFoundError`
+
+完成的实践内容：
+
+- 单订单查询请求与响应模型。
+- 订单列表查询请求模型。
+- 用户编号首尾空格清理与空值拒绝。
+- 订单状态 Enum 校验。
+- Decimal 金额字段约束。
+- 最低金额与最高金额的关联校验。
+- Python 字典及 JSON 数据转换。
+- 模型序列化及字段输出控制。
+- JSON Schema 生成与结构检查。
+- Service 查询、用户归属校验及业务异常处理。
+- 统一订单金额在数据源、TypedDict 和响应模型中的 Decimal 类型。
+
+#### 3. 自动化测试
+
+新增及完善以下测试文件：
+
+- `tests/unit/test_order_schema.py`
+- `tests/unit/test_order_list_schema.py`
+- `tests/unit/test_order_model_conversion.py`
+- `tests/unit/test_order_model_serialization.py`
+- `tests/unit/test_order_model_schema_json.py`
+- `tests/unit/test_order_service.py`
+
+测试覆盖：
+
+- 必填字段缺失与字段边界校验。
+- 空字符串、纯空格和首尾空格清理。
+- Required、Optional、None 和默认值。
+- 嵌套模型转换与嵌套错误路径。
+- Enum 合法值和非法值。
+- Decimal 类型与金额边界。
+- Model Validator 跨字段关联校验。
+- model_validate 和 model_validate_json。
+- model_dump 和 model_dump_json。
+- include、exclude 及字段输出控制。
+- JSON Schema 的 required、default、minimum、maximum、enum、$defs 和 $ref。
+- Service 正常查询、订单不存在、用户不匹配。
+- 自定义业务异常属性及错误消息。
+
+#### 4. 代码审查
+
+完成以下代码审查：
+
+- Schema 层：模型定义、字段约束、嵌套结构、Enum、Decimal、Validator。
+- Service 层：查询逻辑、用户归属校验、Request / Response 使用。
+- Exception 层：OrderNotFoundError 异常继承、异常属性和消息。
+- Test 层：测试设计、异常断言、参数化测试、数据类型及静态类型问题。
+
+代码审查过程中完成的改进：
+
+- 统一 OrderQueryRequest 和 OrderListQueryRequest 的 user_id 清理规则。
+- 将订单响应金额由 float 调整为 Decimal。
+- 将订单模拟数据与 OrderRecord 金额类型统一为 Decimal。
+- 完善 Service 异常测试，验证异常类型、订单编号和异常消息。
+- 使用 model_validate 处理原始字典及非法输入测试，解决 Mypy 静态类型冲突。
+- 保留 OrderStatus 的 str + Enum 运行时行为，并针对 Ruff UP042 添加局部规则豁免。
+
+#### 5. 最终质量验证
+
+| 检查项目 | 最终结果 |
+|---|---|
+| Ruff 静态检查 | 通过，All checks passed |
+| Ruff 格式检查 | 通过，24 files already formatted |
+| Mypy | 通过，19 source files 无类型错误 |
+| 全量 Pytest | 81 passed |
+| Pytest 执行时间 | 2.95 秒 |
+
+**最终质量验收：通过**
+
+#### 6. Git 交付状态
+
+- 当前分支：`feature/phase-01-python-agent-basics`
+- 已跟踪代码文件 Diff 第一轮审查：完成。
+- 新增测试文件：81 项全量测试通过，待纳入 Git 交付白名单。
+- PROGRESS.md 课程记录：已追加，Diff 审查通过。
+- Git 暂存：尚未执行。
+- Git Commit：尚未执行。
+- Git Tag：尚未创建。
+- 远端 Push：尚未执行。
+
+**课程教学及质量验收已通过，Git 交付待完成。**
+
+#### 下一步
+
+执行 S0 第四课 Git 交付，创建 `s0-lesson-04` Tag，并验证远端 Branch 和 Tag SHA。
+
+Git 交付完成后，按照 V5.2 原定学习顺序进入下一阶段，不提前引入 V5.3 内容。

@@ -1,3 +1,4 @@
+from decimal import Decimal
 from typing import TypedDict
 
 from agent_engineer.core.exceptions import OrderNotFoundError
@@ -12,14 +13,14 @@ class OrderRecord(TypedDict):
 
     user_id: str
     status: str
-    amount: float
+    amount: Decimal
 
 
 ORDERS: dict[str, OrderRecord] = {
     "10001": {
         "user_id": "U001",
         "status": "shipped",
-        "amount": 299.9,
+        "amount": Decimal("299.90"),
     },
 }
 
@@ -30,10 +31,8 @@ class OrderService:
         request: OrderQueryRequest,
     ) -> OrderQueryResponse:
         order = ORDERS.get(request.order_id)
-
         if order is None or order["user_id"] != request.user_id:
             raise OrderNotFoundError(request.order_id)
-
         return OrderQueryResponse(
             order_id=request.order_id,
             status=order["status"],
